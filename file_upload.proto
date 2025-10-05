@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package fileupload;
+
+service FileService {
+  rpc UploadFile (stream FileChunk) returns (UploadStatus);
+}
+
+message FileChunk {
+  string filename = 1; // sent only in the first chunk
+  bytes content = 2;   // chunk of file
+}
+
+message UploadStatus {
+  bool success = 1;
+  string message = 2;
+}
+
